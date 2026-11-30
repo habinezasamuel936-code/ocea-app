@@ -7,7 +7,7 @@
   <style>
     :root{--p:#00a8e8;--bg:#03060c;--c:#0b1221;--t:#fff;--m:#94a3b8;--g:#fbbf24;--a:#00d084;--r:#ef4444}
     *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-    body{background:var(--bg);color:var(--t);padding-bottom:75px;overflow-x:hidden}
+    body{background:var(--bg);color:var(--t);padding-bottom:80px;overflow-x:hidden}
     header{position:sticky;top:0;z-index:99;background:#03060c;padding:9px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e293b}
     .brand{display:flex;align-items:center;gap:6px;font-weight:900;font-size:16px;white-space:nowrap;cursor:pointer}
     .sbox{flex:1;display:flex;background:#141e30;border-radius:20px;padding:6px 10px}
@@ -19,18 +19,18 @@
     .pill{padding:5px 12px;background:#141e30;border-radius:14px;font-size:11px;white-space:nowrap;cursor:pointer}
     .pill.on{background:#fff;color:#000;font-weight:bold}
     .hero{margin:10px 12px;padding:12px;background:linear-gradient(135deg,#0284c7,#1e3a8a);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:10px 12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:10px 12px}
     .card{background:var(--c);border-radius:12px;overflow:hidden;border:1px solid #1e293b}
-    .vw{position:relative;background:#000;aspect-ratio:16/9}
+    .vw{position:relative;background:linear-gradient(135deg,#0f172a,#1e3a8a);aspect-ratio:16/9}
     video{width:100%;height:100%;object-fit:cover;display:block}
     .tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.85);padding:3px 7px;border-radius:5px;font-size:10px;font-weight:bold;z-index:5}
-    .sub{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);padding:3px 8px;border-radius:6px;font-size:11px;width:90%;text-align:center;z-index:6;pointer-events:none}
-    .lock{position:absolute;inset:0;background:rgba(3,6,12,.93);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
+    .sub{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);padding:4px 9px;border-radius:6px;font-size:11px;width:90%;text-align:center;z-index:6;pointer-events:none}
+    .lock{position:absolute;inset:0;background:rgba(3,6,12,.92);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
     .ad{background:#111d38;padding:6px 10px;display:flex;align-items:center;gap:6px;font-size:11px;border-top:1px solid #1d4ed8}
     .tools{display:flex;gap:5px;overflow-x:auto;padding:6px 10px;background:#080e1a;border-bottom:1px solid #1e293b}
     .chip{background:#141e30;color:#cbd5e1;border:1px solid #2d3b52;padding:3px 8px;border-radius:10px;font-size:10px;cursor:pointer;white-space:nowrap}
-    .cb{padding:11px}.cbox{background:#060a12;padding:7px;border-radius:8px;margin-top:7px}
-    .cin{display:flex;gap:5px;margin-top:5px}.cin input{flex:1;padding:6px;border-radius:6px;border:1px solid #334155;background:#141e30;color:#fff;font-size:11px}
+    .cb{padding:11px}.cbox{background:#060a12;padding:8px;border-radius:8px;margin-top:8px}
+    .cin{display:flex;gap:5px;margin-top:6px}.cin input{flex:1;padding:6px;border-radius:6px;border:1px solid #334155;background:#141e30;color:#fff;font-size:11px}
     .mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;align-items:center;justify-content:center;padding:14px}
     .mb{background:#0b1221;padding:18px;border-radius:12px;width:100%;max-width:440px;border:1px solid #334155;max-height:90vh;overflow-y:auto}
     .fg{margin-bottom:9px}.fg label{display:block;font-size:11px;color:var(--m);margin-bottom:3px}.fg input,.fg select{width:100%;padding:8px;border-radius:7px;border:1px solid #334155;background:#141e30;color:#fff;font-size:12px}
@@ -59,22 +59,16 @@
   <div class="grid" id="grid"></div>
   <div style="text-align:center;font-size:11px;color:var(--m);padding:16px;border-top:1px solid #1e293b"><b>Ocea App Global</b> • Founded by <b>Samuel Habineza</b> • habinezasamuel936@gmail.com | +250795926956 | +250739454799</div>
   <nav><span onclick="setC('all')">🏠 Home</span><span onclick="setC('free')">🆓 Free</span><span onclick="openM('upM')">➕ Upload</span><span onclick="openM('bizM')">📢 Ads</span><span onclick="openM('authM')">👤 Account</span></nav>
-  <!-- Paid Company Bottom-Ads Modal -->
   <div class="mod" id="bizM"><div class="mb">
     <h3>📢 Company Bottom-Ad Campaign (Paid Required)</h3>
-    <p style="font-size:11px;color:var(--m);margin:5px 0">Your company ad runs automatically at the bottom of every video & film worldwide without interrupting playback. <strong>Payment is required first:</strong></p>
-    <div style="background:#141e30;padding:9px;border-radius:8px;font-size:11px;margin-bottom:9px;line-height:1.5">
-      🟠 <b>Binance Pay:</b> habinezasamuel936@gmail.com<br>
-      🟡 <b>MTN MoMo:</b> +250795926956 | 🔴 <b>Airtel:</b> +250739454799
-    </div>
-    <div class="fg"><label>Company / Brand Name</label><input id="bn" placeholder="e.g. Alibaba Global / MTN Rwanda"></div>
-    <div class="fg"><label>Ad Package</label><select id="bp"><option value="5000">$5,000 USD — Global Platinum Bottom Ticker</option><option value="1000">$1,000 USD — Gold Bottom Ticker</option><option value="250">$250 USD — Starter Bottom Ticker</option></select></div>
-    <div class="fg"><label>Bottom Ticker Ad Message</label><input id="bt" placeholder="Short promo text shown under videos..."></div>
-    <div class="fg"><label>Company Website Link</label><input id="bu" placeholder="https://..."></div>
-    <div class="fg"><label>Payment Transaction ID (Required to Activate)</label><input id="btx" placeholder="Enter Binance TxID or MoMo/Airtel Ref..."></div>
+    <p style="font-size:11px;color:var(--m);margin:5px 0">Your ad runs at the bottom of every video & film worldwide without interrupting playback. <b>Payment required first:</b></p>
+    <div style="background:#141e30;padding:9px;border-radius:8px;font-size:11px;margin-bottom:9px;line-height:1.5">🟠 <b>Binance Pay:</b> habinezasamuel936@gmail.com<br>🟡 <b>MTN MoMo:</b> +250795926956 | 🔴 <b>Airtel:</b> +250739454799</div>
+    <div class="fg"><label>Company Name</label><input id="bn" placeholder="e.g. Alibaba Global"></div>
+    <div class="fg"><label>Ad Package</label><select id="bp"><option value="5000">$5,000 USD — Global Platinum Ticker</option><option value="1000">$1,000 USD — Gold Ticker</option><option value="250">$250 USD — Starter Ticker</option></select></div>
+    <div class="fg"><label>Bottom Ticker Message</label><input id="bt" placeholder="Promo text shown under videos..."></div>
+    <div class="fg"><label>Website Link</label><input id="bu" placeholder="https://..."></div>
+    <div class="fg"><label>Payment Transaction ID (Required)</label><input id="btx" placeholder="Enter Binance TxID or MoMo/Airtel Ref..."></div>
     <button class="btn btn-g" style="width:100%" onclick="addAd()">Verify Payment & Launch Bottom Ad</button>
     <button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('bizM')">Close</button>
   </div></div>
-  <div class="mod" id="upM"><div class="mb"><h3>Upload / Sell Worldwide</h3><br><div class="fg"><label>Title</label><input id="vt" placeholder="Film, Short, Long Video or Music"></div><div class="fg"><label>Category</label><select id="vc"><option value="shorts">Short Video</option><option value="long">Long Video</option><option value="films">Film / Cartoon</option><option value="music">Music Video</option></select></div><div class="fg"><label>Pricing (60% Creator / 40% Ocea AI)</label><select id="vm" onchange="document.getElementById('pb').style.display=this.value==='1'?'block':'none'"><option value="0">🆓 FREE WORLDWIDE</option><option value="1">💵 PAID STORE (Set Custom Price $)</option></select></div><div id="pb" style="display:none"><div class="fg"><label>Your Price ($ USD)</label><input type="number" id="vp" value="1" min="1"></div><div class="fg"><label>Your Payout Account (MoMo/Airtel/Binance)</label><input id="vw" placeholder="+2507... or email"></div></div><div class="fg"><label>Select Video File (MP4)</label><input type="file" id="vf" accept="video/*"></div><button class="btn btn-a" style="width:100%" id="pBtn" onclick="pub()">Publish Worldwide</button><button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('upM')">Cancel</button></div></div>
-
-   
+  <div class="mod" id="upM"><div class="mb"><h3>Upload / Sell Worldwide</h3><br><div class="fg"><label>Title</label><input id="vt" placeholder="Film, Short, Long Video or Music"></div><div class="fg"><label>Category</label><select id="vc"><option value="shorts">Short Video</option><option value="long">Long Video</option><option value="films">Film / Cartoon</option><option value="music">Music Video</option></select></div><div class="fg"><label>Pricing (60% Creator / 40% Ocea AI)</label><select id="vm" onchange="document.getElementById('pb').style.display=this.value==='1'?'block':'none'"><option value="0">🆓 FREE WORLDWIDE</option><option value="1">💵 PAID STORE (Set Custom Price $)</option></select></div><div id="pb" style="display:none"><div class="fg"><label>Your Price ($ USD)</label><input type="number" id="vp" value="1" min="1"></div><div class="fg"><label>Your Payout Account (MoMo/Airtel/Binance)</label><input id="vw" placeholder="+2507... or email"></div></div><div class="fg"><label>Select Video File (MP4)</label><input type="file" id="vf" accept="video/*"></div><button class="btn btn-a" style="width:100%" onclick="pub()">Publish Worldwide</button><button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('upM')">Cancel</button></div></div>
