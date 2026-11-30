@@ -2,118 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Ocea App">
-  <meta name="theme-color" content="#00a8e8">
-  <title>Ocea App - Global AI Super-App | Films, Shorts, Long Videos & Creator Store</title>
-  <meta name="description" content="Ocea App by Samuel Habineza: Global streaming super-platform for free shorts, long videos, live streams, and $1+ paid films, cartoons & music with 60/40 creator split.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ocea App - Global AI Films, Shorts, Long Videos & Store</title>
   <style>
-    :root { --p:#00a8e8; --bg:#03060c; --side:#060b14; --card:#0b1221; --txt:#fff; --mut:#94a3b8; --acc:#00d084; --gold:#fbbf24; --pur:#8b5cf6; --red:#ef4444; }
-    * { margin:0; padding:0; box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
-    body { background:var(--bg); color:var(--txt); padding-bottom:75px; }
-    header { position:sticky; top:0; z-index:100; background:rgba(3,6,12,0.98); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #1e293b; }
-    .brand { display:flex; align-items:center; gap:9px; cursor:pointer; }
-    .brand-txt { font-weight:900; font-size:19px; color:#fff; letter-spacing:1px; }
-    .brand-txt span { color:var(--p); }
-    .s-wrap { flex:1; max-width:500px; position:relative; }
-    .s-box { display:flex; background:#141e30; border:1px solid #283548; border-radius:24px; padding:7px 14px; align-items:center; gap:8px; }
-    .s-box input { width:100%; background:transparent; border:none; color:#fff; outline:none; font-size:13px; }
-    .btn { background:var(--p); color:#000; border:none; padding:7px 13px; border-radius:20px; font-weight:bold; cursor:pointer; font-size:12px; white-space:nowrap; }
-    .btn-out { background:transparent; border:1px solid #334155; color:#fff; }
-    .btn-gold { background:var(--gold); color:#000; }
-    .btn-green { background:var(--acc); color:#000; }
-    .btn-red { background:var(--red); color:#fff; }
-    .btn-pur { background:var(--pur); color:#fff; }
-    .ai-bar { background:linear-gradient(90deg,#0f172a,#1e1b4b,#064e3b); padding:6px 16px; font-size:11px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; }
-    .layout { display:flex; }
-    aside { width:220px; background:var(--side); border-right:1px solid #1e293b; min-height:calc(100vh - 95px); padding:12px 8px; position:sticky; top:92px; height:fit-content; }
-    .s-link { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; color:#cbd5e1; font-size:13px; cursor:pointer; margin-bottom:4px; }
-    .s-link:hover, .s-link.active { background:#162033; color:#fff; font-weight:bold; }
-    main { flex:1; padding:12px 16px; min-width:0; }
-    .cats { display:flex; gap:8px; overflow-x:auto; padding-bottom:12px; }
-    .pill { padding:6px 14px; background:#141e30; border-radius:8px; font-size:12px; white-space:nowrap; cursor:pointer; border:1px solid #263349; }
-    .pill.active { background:#fff; color:#000; font-weight:bold; }
-    .ad-hero { background:linear-gradient(135deg,#0284c7,#1e3a8a); padding:14px 18px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:18px; }
-    .card { background:var(--card); border-radius:14px; overflow:hidden; border:1px solid #1e293b; display:flex; flex-direction:column; }
-    .v-wrap { position:relative; background:#000; aspect-ratio:16/9; }
-    video { width:100%; height:100%; object-fit:cover; display:block; }
-    .b-top { position:absolute; top:8px; left:8px; background:rgba(0,0,0,0.85); padding:4px 8px; border-radius:6px; font-size:10px; font-weight:bold; z-index:5; }
-    .b-paid { background:var(--gold); color:#000; }
-    .b-live { background:var(--red); color:#fff; }
-    .b-dur { position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.85); padding:2px 6px; border-radius:4px; font-size:11px; z-index:5; }
-    .sub-ov { position:absolute; bottom:34px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.82); padding:4px 10px; border-radius:6px; font-size:11px; text-align:center; width:90%; z-index:6; pointer-events:none; border:1px solid rgba(0,168,232,0.4); }
-    .lock { position:absolute; inset:0; background:rgba(3,6,12,0.94); z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; }
-    .bot-ad { background:#111d38; border-top:1px solid #1d4ed8; padding:5px 10px; display:flex; align-items:center; gap:8px; font-size:11px; }
-    .ad-tag { background:var(--gold); color:#000; font-weight:900; font-size:9px; padding:1px 5px; border-radius:3px; }
-    .tools { display:flex; gap:5px; overflow-x:auto; padding:7px 10px; background:#080e1a; border-bottom:1px solid #1e293b; }
-    .chip { background:#141e30; color:#cbd5e1; border:1px solid #2d3b52; padding:3px 8px; border-radius:10px; font-size:10px; cursor:pointer; white-space:nowrap; }
-    .c-body { padding:12px; flex:1; display:flex; flex-direction:column; justify-content:space-between; }
-    .c-title { font-size:14px; font-weight:bold; margin-bottom:4px; line-height:1.3; }
-    .c-meta { font-size:11px; color:var(--mut); margin-bottom:8px; }
-    .c-acts { display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid #1e293b; font-size:12px; }
-    .c-box { background:#060a12; padding:8px; border-radius:8px; margin-top:8px; }
-    .c-in { display:flex; gap:6px; margin-top:6px; }
-    .c-in input { flex:1; padding:6px 8px; border-radius:6px; border:1px solid #334155; background:#141e30; color:#fff; font-size:11px; }
-    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:300; align-items:center; justify-content:center; padding:15px; }
-    .m-box { background:#0b1221; padding:20px; border-radius:14px; width:100%; max-width:460px; border:1px solid #334155; max-height:90vh; overflow-y:auto; }
-    .fg { margin-bottom:10px; }
-    .fg label { display:block; font-size:12px; color:var(--mut); margin-bottom:4px; }
-    .fg input, .fg select { width:100%; padding:9px; border-radius:8px; border:1px solid #334155; background:#141e30; color:#fff; font-size:13px; }
-    nav.b-nav { display:none; position:fixed; bottom:0; width:100%; height:58px; background:#03060c; justify-content:space-around; align-items:center; border-top:1px solid #1e293b; z-index:100; }
-    @media(max-width:768px){ aside{display:none;} nav.b-nav{display:flex;} .grid{grid-template-columns:1fr;} }
+    :root{--p:#00a8e8;--bg:#03060c;--c:#0b1221;--t:#fff;--m:#94a3b8;--g:#fbbf24;--a:#00d084;--r:#ef4444}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+    body{background:var(--bg);color:var(--t);padding-bottom:70px}
+    header{position:sticky;top:0;z-index:99;background:#03060c;padding:9px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e293b}
+    .brand{display:flex;align-items:center;gap:6px;font-weight:900;font-size:16px;white-space:nowrap;cursor:pointer}
+    .sbox{flex:1;display:flex;background:#141e30;border-radius:20px;padding:6px 10px}
+    .sbox input{width:100%;background:none;border:none;color:#fff;outline:none;font-size:12px}
+    .btn{background:var(--p);color:#000;border:none;padding:6px 11px;border-radius:18px;font-weight:bold;cursor:pointer;font-size:11px;white-space:nowrap}
+    .btn-o{background:none;border:1px solid #334155;color:#fff}.btn-g{background:var(--g);color:#000}.btn-a{background:var(--a);color:#000}.btn-r{background:var(--r);color:#fff}
+    .bar{background:linear-gradient(90deg,#0f172a,#1e1b4b,#064e3b);padding:6px 12px;font-size:11px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+    .cats{display:flex;gap:7px;overflow-x:auto;padding:10px 12px;background:#070c16;border-bottom:1px solid #1e293b}
+    .pill{padding:5px 12px;background:#141e30;border-radius:14px;font-size:11px;white-space:nowrap;cursor:pointer}
+    .pill.on{background:#fff;color:#000;font-weight:bold}
+    .hero{margin:10px 12px;padding:12px;background:linear-gradient(135deg,#0284c7,#1e3a8a);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:10px 12px}
+    .card{background:var(--c);border-radius:12px;overflow:hidden;border:1px solid #1e293b}
+    .vw{position:relative;background:#000;aspect-ratio:16/9}
+    video{width:100%;height:100%;object-fit:cover;display:block}
+    .tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.85);padding:3px 7px;border-radius:5px;font-size:10px;font-weight:bold;z-index:5}
+    .sub{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);padding:3px 8px;border-radius:6px;font-size:11px;width:90%;text-align:center;z-index:6;pointer-events:none}
+    .lock{position:absolute;inset:0;background:rgba(3,6,12,.93);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
+    .ad{background:#111d38;padding:5px 10px;display:flex;align-items:center;gap:6px;font-size:11px;border-top:1px solid #1d4ed8}
+    .tools{display:flex;gap:5px;overflow-x:auto;padding:6px 10px;background:#080e1a;border-bottom:1px solid #1e293b}
+    .chip{background:#141e30;color:#cbd5e1;border:1px solid #2d3b52;padding:3px 8px;border-radius:10px;font-size:10px;cursor:pointer;white-space:nowrap}
+    .cb{padding:11px}.cbox{background:#060a12;padding:7px;border-radius:8px;margin-top:7px}
+    .cin{display:flex;gap:5px;margin-top:5px}.cin input{flex:1;padding:6px;border-radius:6px;border:1px solid #334155;background:#141e30;color:#fff;font-size:11px}
+    .mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;align-items:center;justify-content:center;padding:14px}
+    .mb{background:#0b1221;padding:18px;border-radius:12px;width:100%;max-width:440px;border:1px solid #334155;max-height:90vh;overflow-y:auto}
+    .fg{margin-bottom:9px}.fg label{display:block;font-size:11px;color:var(--m);margin-bottom:3px}.fg input,.fg select{width:100%;padding:8px;border-radius:7px;border:1px solid #334155;background:#141e30;color:#fff;font-size:12px}
+    nav{position:fixed;bottom:0;width:100%;height:54px;background:#03060c;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #1e293b;z-index:99;font-size:11px;color:var(--m)}
   </style>
 </head>
 <body>
   <header>
-    <!-- Crescent Moon Logo with Big Letter O Inside -->
-    <div class="brand" onclick="setCat('all')">
-      <svg width="36" height="36" viewBox="0 0 100 100">
-        <defs><linearGradient id="mGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d2ff"/><stop offset="100%" stop-color="#0051ff"/></linearGradient></defs>
-        <path d="M68 12 A42 42 0 1 0 88 74 A32 32 0 1 1 68 12 Z" fill="url(#mGrad)"/>
-        <text x="56" y="64" font-family="Arial, sans-serif" font-weight="900" font-size="38" fill="#fbbf24" text-anchor="middle">O</text>
-      </svg>
-      <div class="brand-txt">OCEA <span>APP</span></div>
-    </div>
-    <div class="s-wrap">
-      <div class="s-box">
-        <input type="text" id="q" placeholder="Global AI Search: Shorts, Films, Music..." onkeyup="render()">
-        <span style="cursor:pointer;color:#38bdf8;" onclick="voice()">🎤</span>
-      </div>
-    </div>
-    <div style="display:flex;gap:6px;align-items:center;">
-      <button class="btn btn-red" onclick="openM('liveM')">🔴 Live</button>
-      <button class="btn" onclick="openM('upM')">+ Upload / Sell</button>
-      <button class="btn btn-out" id="uBtn" onclick="openM('authM')">Account</button>
-    </div>
+    <div class="brand" onclick="setC('all')"><svg width="30" height="30" viewBox="0 0 100 100"><path d="M68 12 A42 42 0 1 0 88 74 A32 32 0 1 1 68 12 Z" fill="#00a8e8"/><text x="56" y="64" font-family="Arial" font-weight="900" font-size="38" fill="#fbbf24" text-anchor="middle">O</text></svg><span>OCEA <b style="color:var(--p)">APP</b></span></div>
+    <div class="sbox"><input id="q" placeholder="Search films, shorts, music..." onkeyup="render()"><span style="cursor:pointer" onclick="voice()">🎤</span></div>
+    <button class="btn btn-r" onclick="openM('liveM')">🔴 Live</button>
+    <button class="btn" onclick="openM('upM')">+ Sell/Post</button>
+    <button class="btn btn-o" id="uBtn" onclick="openM('authM')">Account</button>
   </header>
-  <div class="ai-bar">
-    <span>🌍 Region: <strong id="geoTxt" style="color:#38bdf8;">Global AI Auto-Dub</strong></span>
-    <span style="color:var(--gold);font-weight:bold;" id="coinTxt">🪙 50 Ocea Coins</span>
-    <div style="display:flex;gap:6px;">
-      <button class="btn btn-pur" style="padding:3px 8px;font-size:10px;" onclick="openM('cloudM')">☁️ Global Cloud Sync</button>
-      <button class="btn btn-gold" style="padding:3px 8px;font-size:10px;" onclick="installApp()">📲 Install App</button>
-    </div>
+  <div class="bar"><span>🌍 AI Auto-Region: <b id="geo" style="color:#38bdf8">Global Auto-Dub</b></span><span style="color:var(--g);font-weight:bold" id="cTxt">🪙 50 Coins</span><button class="btn btn-g" style="padding:2px 8px;font-size:10px" onclick="openM('cldM')">☁️ Cloud Sync</button></div>
+  <div class="cats">
+    <div class="pill on" onclick="setC('all',this)">All Worldwide</div>
+    <div class="pill" onclick="setC('free',this)">🆓 Free Shorts & Videos</div>
+    <div class="pill" onclick="setC('store',this)">💵 Paid Store (60/40)</div>
+    <div class="pill" onclick="setC('films',this)">🎬 Films & Cartoons</div>
+    <div class="pill" onclick="setC('music',this)">🎵 Music</div>
+    <div class="pill" onclick="setC('live',this)">🔴 Live</div>
   </div>
-  <div class="layout">
-    <aside>
-      <div class="s-link active" onclick="setCat('all',this)">🏠 Global Home Feed</div>
-      <div class="s-link" onclick="setCat('free',this)">🆓 Free Shorts & Videos</div>
-      <div class="s-link" onclick="setCat('store',this)">💵 Paid Films & Store</div>
-      <div class="s-link" onclick="setCat('shorts',this)">⚡ Global Shorts</div>
-      <div class="s-link" onclick="setCat('long',this)">📺 Long Videos</div>
-      <div class="s-link" onclick="setCat('films',this)">🎬 Films & Cartoons</div>
-      <div class="s-link" onclick="setCat('music',this)">🎵 Music & Audio</div>
-      <div class="s-link" onclick="setCat('live',this)">🔴 Live Streams</div>
-      <hr style="border-color:#1e293b;margin:10px 0;">
-      <div class="s-link" onclick="openM('upM')">➕ Upload / Sell (60%)</div>
-      <div class="s-link" onclick="openM('bizM')">📢 Enterprise Auto-Ads</div>
-      <div class="s-link" onclick="openM('cloudM')">☁️ Global Cloud Sync</div>
-    </aside>
-    <main>
-      <div class="cats">
-        <div class="pill active" onclick="setCat('all',this)">All Worldwide</div>
-        <div class="pill" onclick="setCat('free',this)">🆓 Free Shorts & Longs</div>
-        <div class="pill" onclick="setCat('store',this)">💵 Paid Store (60/40 Split)</div>
+  <div class="hero"><div><b style="font-size:13px">Upload Free Videos Worldwide OR Sell Films & Music (Keep 60%!)</b><p style="font-size:11px">Binance: habinezasamuel936@gmail.com | MTN: +250795926956 | Airtel: +250739454799</p></div><button class="btn btn-g" onclick="openM('upM')">Start Now</button></div>
+  <div class="grid" id="grid"></div>
+  <div style="text-align:center;font-size:11px;color:var(--m);padding:16px;border-top:1px solid #1e293b"><b>Ocea App Global</b> • Founded by <b>Samuel Habineza</b> • habinezasamuel936@gmail.com | +250795926956 | +250739454799</div>
+  <nav><span onclick="setC('all')">🏠 Home</span><span onclick="setC('free')">🆓 Free</span><span onclick="openM('upM')">➕ Upload</span><span onclick="setC('store')">💵 Store</span><span onclick="openM('authM')">👤 Account</span></nav>
+  <div class="mod" id="upM"><div class="mb"><h3>Upload / Sell Worldwide</h3><br><div class="fg"><label>Title</label><input id="vt" placeholder="Film, Short, Long Video or Music"></div><div class="fg"><label>Category</label><select id="vc"><option value="shorts">Short Video</option><option value="long">Long Video</option><option value="films">Film / Cartoon</option><option value="music">Music Video</option></select></div><div class="fg"><label>Pricing (60% Creator / 40% Ocea AI)</label><select id="vm" onchange="document.getElementById('pb').style.display=this.value==='1'?'block':'none'"><option value="0">🆓 FREE WORLDWIDE</option><option value="1">💵 PAID STORE (Set Custom Price $)</option></select></div><div id="pb" style="display:none"><div class="fg"><label>Your Price ($ USD)</label><input type="number" id="vp" value="1" min="1"></div><div class="fg"><label>Your Payout Account (MoMo/Airtel/Binance)</label><input id="vw" placeholder="+2507... or email"></div></div><div class="fg"><label>Select Video File (MP4)</label><input type="file" id="vf" accept="video/*"></div><button class="btn btn-a" style="width:100%" id="pBtn" onclick="pub()">Publish Worldwide</button><button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('upM')">Cancel</button></div></div>
+  <div class="mod" id="payM"><div class="mb"><h3>Unlock Paid Content</h3><p id="pt" style="color:var(--g);font-weight:bold;margin:6px 0"></p><p id="ps" style="font-size:11px;color:#38bdf8;margin-bottom:8px"></p><div style="background:#141e30;padding:8px;border-radius:7px;font-size:11px;margin-bottom:8px">Binance: habinezasamuel936@gmail.com<br>MTN: +250795926956 | Airtel: +250739454799</div><div class="fg"><label>Transaction ID / Phone</label><input id="tx" placeholder="Enter TxID..."></div><button class="btn btn-a" style="width:100%" onclick="vPay()">Verify Payment & Unlock</button><button class="btn btn-g" style="width:100%;margin-top:6px" onclick="cPay()">🪙 Unlock with 100 Coins</button><button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('payM')">Close</button></div></div>
+  <div class="mod" id="liveM"><div class="mb"><h3>🔴 Ocea Global Live</h3><br><div class="fg"><label>Live Title</label><input id="lt" placeholder="Live Concert / Show / News"></div><button class="btn btn-r" style="width:100%" onclick="goLive()">Go Live Worldwide</button><button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('liveM')">Close</button></div></div>
+  <div class="mod" id="authM"><div class="mb"><h3>Ocea Global Account</h3><br><div class="fg"><label>Full Name</label><input id="an" placeholder="Samuel Habineza"></div><div class="fg"><label>Email / Phone</label><input id="ae" placeholder="email@example.com"></div><button class="btn btn-a" style="width:100%" onclick="sAuth()">Save Account (+50 Coins)</button><button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('authM')">Close</button></div></div>
