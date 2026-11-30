@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ocea App - Global AI Films, Shorts, Long Videos & Enterprise Ads</title>
+  <title>Ocea App - Global AI Films, Shorts, Long Videos & Store</title>
   <style>
     :root{--p:#00a8e8;--bg:#03060c;--c:#0b1221;--t:#fff;--m:#94a3b8;--g:#fbbf24;--a:#00d084;--r:#ef4444}
     *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-    body{background:var(--bg);color:var(--t);padding-bottom:80px;overflow-x:hidden}
+    body{background:var(--bg);color:var(--t);padding-bottom:75px;overflow-x:hidden}
     header{position:sticky;top:0;z-index:99;background:#03060c;padding:9px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e293b}
     .brand{display:flex;align-items:center;gap:6px;font-weight:900;font-size:16px;white-space:nowrap;cursor:pointer}
+    .moon{width:28px;height:28px;border-radius:50%;box-shadow:-6px 0 0 0 #00a8e8;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fbbf24;font-size:16px;margin-left:6px}
     .sbox{flex:1;display:flex;background:#141e30;border-radius:20px;padding:6px 10px}
     .sbox input{width:100%;background:none;border:none;color:#fff;outline:none;font-size:12px}
     .btn{background:var(--p);color:#000;border:none;padding:6px 11px;border-radius:18px;font-weight:bold;cursor:pointer;font-size:11px;white-space:nowrap}
@@ -21,7 +22,7 @@
     .hero{margin:10px 12px;padding:12px;background:linear-gradient(135deg,#0284c7,#1e3a8a);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:10px 12px}
     .card{background:var(--c);border-radius:12px;overflow:hidden;border:1px solid #1e293b}
-    .vw{position:relative;background:linear-gradient(135deg,#0f172a,#1e3a8a);aspect-ratio:16/9}
+    .vw{position:relative;background:#0f172a;aspect-ratio:16/9}
     video{width:100%;height:100%;object-fit:cover;display:block}
     .tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.85);padding:3px 7px;border-radius:5px;font-size:10px;font-weight:bold;z-index:5}
     .sub{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);padding:4px 9px;border-radius:6px;font-size:11px;width:90%;text-align:center;z-index:6;pointer-events:none}
@@ -40,35 +41,35 @@
 </head>
 <body>
   <header>
-    <div class="brand" onclick="setC('all')"><svg width="30" height="30" viewBox="0 0 100 100"><path d="M68 12 A42 42 0 1 0 88 74 A32 32 0 1 1 68 12 Z" fill="#00a8e8"/><text x="56" y="64" font-family="Arial" font-weight="900" font-size="38" fill="#fbbf24" text-anchor="middle">O</text></svg><span>OCEA <b style="color:var(--p)">APP</b></span></div>
-    <div class="sbox"><input id="q" placeholder="Search films, shorts, music..." onkeyup="render()"><span style="cursor:pointer" onclick="voice()">🎤</span></div>
-    <button class="btn btn-g" onclick="openM('bizM')">📢 Advertise</button>
-    <button class="btn" onclick="openM('upM')">+ Sell/Post</button>
+    <div class="brand" onclick="setC('all')"><div class="moon">O</div><span>OCEA <b style="color:var(--p)">APP</b></span></div>
+    <div class="sbox"><input id="q" placeholder="Search films, shorts, music..." onkeyup="render()"></div>
+    <button class="btn btn-g" onclick="openM('bizM')">Ads</button>
+    <button class="btn" onclick="openM('upM')">+ Post/Sell</button>
     <button class="btn btn-o" id="uBtn" onclick="openM('authM')">Account</button>
   </header>
-  <div class="bar"><span>🌍 AI Region: <b id="geo" style="color:#38bdf8">Global Auto-Dub</b></span><span style="color:var(--g);font-weight:bold" id="cTxt">🪙 50 Coins</span><button class="btn btn-o" style="padding:2px 8px;font-size:10px" onclick="openM('cldM')">☁️ Cloud Sync</button></div>
+  <div class="bar"><span>AI Auto-Dub: <b id="geo" style="color:#38bdf8">Active</b></span><span style="color:var(--g);font-weight:bold" id="cTxt">50 Ocea Coins</span><button class="btn btn-o" style="padding:2px 8px;font-size:10px" onclick="openM('cldM')">Cloud Sync</button></div>
   <div class="cats">
     <div class="pill on" onclick="setC('all',this)">All Worldwide</div>
-    <div class="pill" onclick="setC('free',this)">🆓 Free Shorts & Videos</div>
-    <div class="pill" onclick="setC('store',this)">💵 Paid Store (60/40)</div>
-    <div class="pill" onclick="setC('films',this)">🎬 Films & Cartoons</div>
-    <div class="pill" onclick="setC('music',this)">🎵 Music</div>
-    <div class="pill" onclick="setC('live',this)">🔴 Live</div>
+    <div class="pill" onclick="setC('free',this)">Free Shorts & Videos</div>
+    <div class="pill" onclick="setC('store',this)">Paid Store (60/40)</div>
+    <div class="pill" onclick="setC('films',this)">Films & Cartoons</div>
+    <div class="pill" onclick="setC('music',this)">Music</div>
   </div>
-  <div class="hero"><div><b style="font-size:13px">Enterprise Bottom Ads (Paid) & Creator Store (60% Creator / 40% Ocea AI)</b><p style="font-size:11px">Binance: habinezasamuel936@gmail.com | MTN: +250795926956 | Airtel: +250739454799</p></div><div style="display:flex;gap:6px"><button class="btn btn-g" onclick="openM('bizM')">📢 Post Paid Ad</button><button class="btn btn-a" onclick="openM('upM')">+ Upload</button></div></div>
+  <div class="hero"><div><b style="font-size:13px">Paid Company Bottom Ads & Creator Store (60% Creator / 40% Ocea AI)</b><p style="font-size:11px">Binance: habinezasamuel936@gmail.com | MTN: +250795926956 | Airtel: +250739454799</p></div><button class="btn btn-g" onclick="openM('bizM')">Post Paid Ad</button></div>
   <div class="grid" id="grid"></div>
   <div style="text-align:center;font-size:11px;color:var(--m);padding:16px;border-top:1px solid #1e293b"><b>Ocea App Global</b> • Founded by <b>Samuel Habineza</b> • habinezasamuel936@gmail.com | +250795926956 | +250739454799</div>
-  <nav><span onclick="setC('all')">🏠 Home</span><span onclick="setC('free')">🆓 Free</span><span onclick="openM('upM')">➕ Upload</span><span onclick="openM('bizM')">📢 Ads</span><span onclick="openM('authM')">👤 Account</span></nav>
+  <nav><span onclick="setC('all')">Home</span><span onclick="setC('free')">Free</span><span onclick="openM('upM')">Upload</span><span onclick="openM('bizM')">Ads</span><span onclick="openM('authM')">Account</span></nav>
   <div class="mod" id="bizM"><div class="mb">
-    <h3>📢 Company Bottom-Ad Campaign (Paid Required)</h3>
-    <p style="font-size:11px;color:var(--m);margin:5px 0">Your ad runs at the bottom of every video & film worldwide without interrupting playback. <b>Payment required first:</b></p>
-    <div style="background:#141e30;padding:9px;border-radius:8px;font-size:11px;margin-bottom:9px;line-height:1.5">🟠 <b>Binance Pay:</b> habinezasamuel936@gmail.com<br>🟡 <b>MTN MoMo:</b> +250795926956 | 🔴 <b>Airtel:</b> +250739454799</div>
-    <div class="fg"><label>Company Name</label><input id="bn" placeholder="e.g. Alibaba Global"></div>
-    <div class="fg"><label>Ad Package</label><select id="bp"><option value="5000">$5,000 USD — Global Platinum Ticker</option><option value="1000">$1,000 USD — Gold Ticker</option><option value="250">$250 USD — Starter Ticker</option></select></div>
-    <div class="fg"><label>Bottom Ticker Message</label><input id="bt" placeholder="Promo text shown under videos..."></div>
+    <h3>Paid Company Bottom-Ad Campaign</h3>
+    <p style="font-size:11px;color:var(--m);margin:5px 0">Pay first to run your ad under all videos worldwide:</p>
+    <div style="background:#141e30;padding:9px;border-radius:8px;font-size:11px;margin-bottom:9px">Binance: habinezasamuel936@gmail.com<br>MTN: +250795926956 | Airtel: +250739454799</div>
+    <div class="fg"><label>Company Name</label><input id="bn" placeholder="Alibaba Global"></div>
+    <div class="fg"><label>Bottom Ad Message</label><input id="bt" placeholder="Promo text..."></div>
     <div class="fg"><label>Website Link</label><input id="bu" placeholder="https://..."></div>
-    <div class="fg"><label>Payment Transaction ID (Required)</label><input id="btx" placeholder="Enter Binance TxID or MoMo/Airtel Ref..."></div>
-    <button class="btn btn-g" style="width:100%" onclick="addAd()">Verify Payment & Launch Bottom Ad</button>
+    <div class="fg"><label>Payment Transaction ID (Required)</label><input id="btx" placeholder="TxID..."></div>
+    <button class="btn btn-g" style="width:100%" onclick="addAd()">Verify Payment & Launch Ad</button>
     <button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('bizM')">Close</button>
   </div></div>
-  <div class="mod" id="upM"><div class="mb"><h3>Upload / Sell Worldwide</h3><br><div class="fg"><label>Title</label><input id="vt" placeholder="Film, Short, Long Video or Music"></div><div class="fg"><label>Category</label><select id="vc"><option value="shorts">Short Video</option><option value="long">Long Video</option><option value="films">Film / Cartoon</option><option value="music">Music Video</option></select></div><div class="fg"><label>Pricing (60% Creator / 40% Ocea AI)</label><select id="vm" onchange="document.getElementById('pb').style.display=this.value==='1'?'block':'none'"><option value="0">🆓 FREE WORLDWIDE</option><option value="1">💵 PAID STORE (Set Custom Price $)</option></select></div><div id="pb" style="display:none"><div class="fg"><label>Your Price ($ USD)</label><input type="number" id="vp" value="1" min="1"></div><div class="fg"><label>Your Payout Account (MoMo/Airtel/Binance)</label><input id="vw" placeholder="+2507... or email"></div></div><div class="fg"><label>Select Video File (MP4)</label><input type="file" id="vf" accept="video/*"></div><button class="btn btn-a" style="width:100%" onclick="pub()">Publish Worldwide</button><button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('upM')">Cancel</button></div></div>
+  <div class="mod" id="upM"><div class="mb"><h3>Upload / Sell Worldwide</h3><br><div class="fg"><label>Title</label><input id="vt" placeholder="Title"></div><div class="fg"><label>Category</label><select id="vc"><option value="shorts">Short Video</option><option value="long">Long Video</option><option value="films">Film / Cartoon</option><option value="music">Music</option></select></div><div class="fg"><label>Pricing (60% Creator / 40% Ocea AI)</label><select id="vm" onchange="document.getElementById('pb').style.display=this.value==='1'?'block':'none'"><option value="0">FREE WORLDWIDE</option><option value="1">PAID STORE (Set Price $)</option></select></div><div id="pb" style="display:none"><div class="fg"><label>Your Price ($ USD)</label><input type="number" id="vp" value="1" min="1"></div></div><div class="fg"><label>Select Video File (MP4)</label><input type="file" id="vf" accept="video/*"></div><button class="btn btn-a" style="width:100%" onclick="pub()">Publish Worldwide</button><button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('upM')">Cancel</button></div></div>
+  <div class="mod" id="payM"><div class="mb"><h3>Unlock Paid Content</h3><p id="pt" style="color:var(--g);font-weight:bold;margin:6px 0"></p><div style="background:#141e30;padding:8px;border-radius:7px;font-size:11px;margin-bottom:8px">Binance: habinezasamuel936@gmail.com<br>MTN: +250795926956 | Airtel: +250739454799</div><div class="fg"><label>Transaction ID</label><input id="tx" placeholder="Enter TxID..."></div><button class="btn btn-a" style="width:100%" onclick="vPay()">Verify Payment & Watch</button><button class="btn btn-g" style="width:100%;margin-top:6px" onclick="cPay()">Unlock with 100 Coins</button><button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('payM')">Close</button></div></div>
+  <div class="mod" id="authM"><div class="mb"><h3>Ocea Account</h3><br><div class="fg"><label>Full Name</label><input id="an" placeholder="Samuel Habineza"></div><button class="btn btn-a" style="width:100%" onclick="sAuth()">Save Account (+50 Coins)</button><button class="btn btn-o" style="width:100%;margin-top:6px" onclick="closeM('authM')">Close</button></div></div>
