@@ -1,18 +1,16 @@
 {
-  "name": "Ocea App - Global AI Super-App",
+  "name": "Ocea App - Global AI Super-Platform",
   "short_name": "Ocea App",
-  "description": "Global Video Streaming, TikTok Swipe, YouTube, Netflix & Marketplace",
-  "start_url": "./index.html",
+  "description": "Ocea Global Super-Platform by Samuel Habineza: Long-Form 2h+ Cinema, Vertical Short-Form Swipe, Music Modifier, Global News, Live, AI Auto-Dubbing & 60/40 Marketplace.",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#03060c",
-  "theme_color": "#03060c",
-  "orientation": "portrait-primary",
+  "theme_color": "#00a8e8",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%2303060c'/%3E%3Ccircle cx='256' cy='256' r='160' fill='none' stroke='%2300a8e8' stroke-width='48'/%3E%3Ctext x='256' y='305' font-family='Arial,sans-serif' font-weight='900' font-size='150' fill='%23ffffff' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2303060c'/%3E%3Cpath d='M68 12 A42 42 0 1 0 88 74 A32 32 0 1 1 68 12 Z' fill='%2300a8e8'/%3E%3Ctext x='56' y='64' font-family='Arial' font-weight='900' font-size='38' fill='%23fbbf24' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
     }
   ]
 }
