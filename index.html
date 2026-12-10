@@ -1,147 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ocea App">
-<meta name="theme-color" content="#03060c">
-<link rel="manifest" href="./manifest.json">
-<title>Ocea App - Global AI Super-App | TikTok, YouTube, Netflix & Marketplace</title>
-<script src="https://jsdelivr.net"></script>
-<style>
-:root{--p:#00a8e8;--bg:#03060c;--c:#0b1221;--t:#fff;--m:#94a3b8;--g:#fbbf24;--a:#00d084;--r:#ef4444;--pur:#8b5cf6}
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-html,body{height:100%;background:var(--bg);color:var(--t);overflow-x:hidden;scroll-behavior:smooth}
-body{padding-bottom:68px}
-header{position:sticky;top:0;z-index:100;background:rgba(3,6,12,.98);padding:9px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e293b}
-.brand{display:flex;align-items:center;gap:7px;font-weight:900;font-size:16px;white-space:nowrap;cursor:pointer}
-.moon{width:28px;height:28px;border-radius:50%;box-shadow:-6px 0 0 #00a8e8;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
-.sbox{flex:1;display:flex;background:#141e30;border:1px solid #283548;border-radius:20px;padding:6px 11px;align-items:center}
-.sbox input{width:100%;background:none;border:none;outline:none;color:#fff;font-size:12px}
-.btn{background:var(--p);color:#000;border:none;padding:6px 11px;border-radius:18px;font-weight:bold;cursor:pointer;font-size:11px;white-space:nowrap}
-.btn-o{background:none;border:1px solid #334155;color:#fff}
-.btn-g{background:var(--g);color:#000}
-.btn-a{background:var(--a);color:#000}
-.btn-pur{background:var(--pur);color:#fff}
-.bar{background:linear-gradient(90deg,#0f172a,#1e1b4b,#064e3b);padding:5px 12px;font-size:11px;display:flex;justify-content:space-between;align-items:center}
-.cats{display:flex;gap:7px;overflow-x:auto;padding:9px 12px;background:#060b14;border-bottom:1px solid #1e293b;position:sticky;top:49px;z-index:90}
-.cats::-webkit-scrollbar{display:none}
-.pill{padding:5px 13px;background:#141e30;border-radius:14px;font-size:11px;white-space:nowrap;cursor:pointer;border:1px solid #263349}
-.pill.on{background:#fff;color:#000;font-weight:bold}
-.hero{margin:10px 12px;padding:12px;background:linear-gradient(135deg,#0284c7,#1e3a8a);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;padding:10px 12px}
-.card{background:var(--c);border-radius:14px;overflow:hidden;border:1px solid #1e293b;display:flex;flex-direction:column}
-.vw{position:relative;background:#0f172a;aspect-ratio:16/9}
-video{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.85);padding:3px 8px;border-radius:6px;font-size:10px;font-weight:bold;z-index:5}
-.cb{padding:12px}
-.tools{display:flex;gap:5px;overflow-x:auto;padding:6px 10px;background:#080e1a;border-bottom:1px solid #1e293b}
-.chip{background:#141e30;color:#cbd5e1;border:1px solid #2d3b52;padding:3px 8px;border-radius:10px;font-size:10px;cursor:pointer;white-space:nowrap}
-.swipe-feed{height:calc(100vh - 148px);overflow-y:scroll;scroll-snap-type:y mandatory;display:none;background:#000}
-.sw-slide{height:calc(100vh - 148px);scroll-snap-align:start;position:relative;background:#000;display:flex;align-items:center;justify-content:center}
-.sw-slide video{width:100%;height:100%;object-fit:contain}
-.sw-side{position:absolute;right:12px;bottom:90px;display:flex;flex-direction:column;gap:10px;z-index:20;align-items:center}
-.sw-act{background:rgba(11,18,33,.85);border:1px solid #334155;color:#fff;width:46px;height:46px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;cursor:pointer}
-.sw-info{position:absolute;left:14px;bottom:46px;right:70px;z-index:20;text-shadow:0 1px 4px #000}
-.drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;align-items:flex-end;justify-content:center}
-.dr-box{background:#0b1221;width:100%;max-width:540px;border-radius:18px 18px 0 0;padding:18px;border-top:2px solid var(--p);max-height:75vh;overflow-y:auto}
-.cbox{background:#060a12;padding:8px;border-radius:8px;margin-top:8px;max-height:140px;overflow-y:auto;font-size:12px}
-.cin{display:flex;gap:5px;margin-top:6px}
-.cin input{flex:1;padding:8px;border-radius:8px;border:1px solid #334155;background:#141e30;color:#fff}
-.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:250;align-items:center;justify-content:center;padding:14px}
-.mb{background:#0b1221;padding:18px;border-radius:14px;width:100%;max-width:450px;border:1px solid #334155;max-height:90vh;overflow-y:auto}
-.fg{margin-bottom:9px}
-.fg label{display:block;font-size:11px;color:var(--m);margin-bottom:3px}
-.fg input,.fg select{width:100%;padding:8px;border-radius:8px;border:1px solid #334155;background:#141e30;color:#fff;font-size:12px}
-nav{position:fixed;bottom:0;width:100%;height:58px;background:#03060c;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #1e293b;z-index:150;font-size:11px}
-nav span{cursor:pointer;text-align:center}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#03060c">
+  <title>Ocea App - Global AI Super-Platform</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root{--p:#00a8e8;--bg:#03060c;--side:#060b14;--c:#0b1221;--t:#fff;--m:#94a3b8;--g:#fbbf24;--a:#00d084;--r:#ef4444;--pur:#8b5cf6}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+    html,body{height:100%;background:var(--bg);color:var(--t);overflow-x:hidden;scroll-behavior:smooth}
+    body{padding-bottom:68px}
+    header{position:sticky;top:0;z-index:100;background:rgba(3,6,12,.98);padding:9px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e293b}
+    .brand{display:flex;align-items:center;gap:7px;font-weight:900;font-size:16px;white-space:nowrap;cursor:pointer}
+    .moon{width:28px;height:28px;border-radius:50%;box-shadow:-6px 0 0 0 #00a8e8;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fbbf24;font-size:17px;margin-left:6px}
+    .sbox{flex:1;display:flex;background:#141e30;border:1px solid #283548;border-radius:20px;padding:6px 11px;align-items:center}
+    .sbox input{width:100%;background:none;border:none;color:#fff;outline:none;font-size:12px}
+    .btn{background:var(--p);color:#000;border:none;padding:6px 11px;border-radius:18px;font-weight:bold;cursor:pointer;font-size:11px;white-space:nowrap}
+    .btn-o{background:none;border:1px solid #334155;color:#fff}.btn-g{background:var(--g);color:#000}.btn-a{background:var(--a);color:#000}.btn-r{background:var(--r);color:#fff}.btn-pur{background:var(--pur);color:#fff}
+    .bar{background:linear-gradient(90deg,#0f172a,#1e1b4b,#064e3b);padding:5px 12px;font-size:11px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid #1e293b}
+    .layout{display:flex}
+    aside{width:215px;background:var(--side);border-right:1px solid #1e293b;min-height:calc(100vh - 95px);padding:12px 8px;position:sticky;top:92px;height:fit-content}
+    .slink{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:10px;color:#cbd5e1;font-size:12px;cursor:pointer;margin-bottom:4px}
+    .slink:hover,.slink.on{background:#141e30;color:#fff;font-weight:bold}
+    main{flex:1;min-width:0}
+    .cats{display:flex;gap:7px;overflow-x:auto;padding:9px 12px;background:#060b14;border-bottom:1px solid #1e293b;position:sticky;top:49px;z-index:90}
+    .pill{padding:5px 13px;background:#141e30;border-radius:14px;font-size:11px;white-space:nowrap;cursor:pointer;border:1px solid #263349}
+    .pill.on{background:#fff;color:#000;font-weight:bold}
+    .hero{margin:10px 12px;padding:12px;background:linear-gradient(135deg,#0284c7,#1e3a8a);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:10px 12px}
+    .card{background:var(--c);border-radius:14px;overflow:hidden;border:1px solid #1e293b;display:flex;flex-direction:column}
+    .vw{position:relative;background:#0f172a;aspect-ratio:16/9}
+    video{width:100%;height:100%;object-fit:cover;display:block}
+    .ai-hdr{filter:contrast(1.18) saturate(1.28) brightness(1.04)}
+    .tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.85);padding:3px 8px;border-radius:6px;font-size:10px;font-weight:bold;z-index:5}
+    .ai-badge{position:absolute;top:8px;right:8px;background:rgba(139,92,246,.92);color:#fff;padding:3px 7px;border-radius:6px;font-size:9px;font-weight:bold;z-index:5}
+    .sub{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);padding:4px 9px;border-radius:6px;font-size:11px;width:90%;text-align:center;z-index:6;pointer-events:none;border:1px solid rgba(0,168,232,.4)}
+    .lock{position:absolute;inset:0;background:rgba(3,6,12,.93);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
+    .ad{background:#111d38;padding:6px 10px;display:flex;align-items:center;gap:6px;font-size:11px;border-top:1px solid #1d4ed8}
+    .tools{display:flex;gap:5px;overflow-x:auto;padding:6px 10px;background:#080e1a;border-bottom:1px solid #1e293b}
+    .chip{background:#141e30;color:#cbd5e1;border:1px solid #2d3b52;padding:3px 8px;border-radius:10px;font-size:10px;cursor:pointer;white-space:nowrap}
+    .cb{padding:12px}
+    .swipe-feed{height:calc(100vh - 148px);overflow-y:scroll;scroll-snap-type:y mandatory;display:none;background:#000}
+    .sw-slide{height:calc(100vh - 148px);scroll-snap-align:start;position:relative;background:#000;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #1e293b}
+    .sw-slide video{width:100%;height:100%;object-fit:contain}
+    .sw-side{position:absolute;right:12px;bottom:90px;display:flex;flex-direction:column;gap:10px;z-index:20;align-items:center}
+    .sw-act{background:rgba(11,18,33,.85);border:1px solid #334155;color:#fff;width:46px;height:46px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;cursor:pointer}
+    .sw-nav{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:20}
+    .sw-btn{background:rgba(11,18,33,.78);border:1px solid #334155;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:14px}
+    .sw-info{position:absolute;left:14px;bottom:46px;right:70px;z-index:20;text-shadow:0 1px 4px #000}
+    .sw-ad{position:absolute;bottom:0;left:0;right:0;background:rgba(17,29,56,.96);padding:6px 12px;font-size:11px;display:flex;justify-content:space-between;z-index:20;border-top:1px solid #1d4ed8}
+    .drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;align-items:flex-end;justify-content:center}
+    .dr-box{background:#0b1221;width:100%;max-width:540px;border-radius:18px 18px 0 0;padding:18px;border-top:2px solid var(--p);max-height:78vh;display:flex;flex-direction:column}
+    .cbox{background:#060a12;padding:8px;border-radius:8px;margin-top:8px;max-height:120px;overflow-y:auto}
+    .cin{display:flex;gap:5px;margin-top:6px}.cin input{flex:1;padding:8px;border-radius:8px;border:1px solid #334155;background:#141e30;color:#fff;font-size:12px}
+    .mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:250;align-items:center;justify-content:center;padding:14px}
+    .mb{background:#0b1221;padding:18px;border-radius:14px;width:100%;max-width:450px;border:1px solid #334155;max-height:90vh;overflow-y:auto}
+    .fg{margin-bottom:9px}.fg label{display:block;font-size:11px;color:var(--m);margin-bottom:3px}.fg input,.fg select{width:100%;padding:8px;border-radius:8px;border:1px solid #334155;background:#141e30;color:#fff;font-size:12px}
+    nav{display:none;position:fixed;bottom:0;width:100%;height:58px;background:#03060c;justify-content:space-around;align-items:center;border-top:1px solid #1e293b;z-index:100;font-size:11px;color:var(--m)}
+    nav span{cursor:pointer;text-align:center}
+    @media(max-width:768px){aside{display:none}nav{display:flex}.grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
+  <header>
+    <div class="brand" onclick="setC('all')"><div class="moon">O</div><span>OCEA <b style="color:var(--p)">APP</b></span></div>
+    <div class="sbox"><input id="q" placeholder="Search 2h+ Films, Shorts, Music, News..." onkeyup="render()"><span style="cursor:pointer" onclick="voice()">🎤</span></div>
+    <button class="btn btn-r" onclick="openM('liveM')">🔴 Live</button>
+    <button class="btn btn-g" onclick="openM('bizM')">📢 Ads</button>
+    <button class="btn" onclick="openM('upM')">+ Upload/Sell</button>
+    <button class="btn btn-o" id="uBtn" onclick="openM('authM')">Account</button>
+  </header>
 
-<header>
-  <div class="brand" onclick="setC('all')"><div class="moon">O</div><span>OCEA <b style="color:var(--p)">APP</b></span></div>
-  <div class="sbox"><input id="q" placeholder="Search TikTok, YouTube, Netflix..." onkeyup="render()"></div>
-  <button class="btn btn-g" onclick="openM('bizM')">Ads</button>
-  <button class="btn" onclick="openM('upM')">+ Sell/Post</button>
-  <button class="btn btn-o" id="uBtn" onclick="openM('authM')">Account</button>
-</header>
-
-<div class="bar">
-  <span>AI Auto-Dub: <b id="geo" style="color:#38bdf8">Active</b></span>
-  <span style="color:var(--g);font-weight:bold" id="cTxt">50 Ocea Coins</span>
-  <div style="display:flex;gap:5px">
-    <button class="btn btn-pur" style="padding:2px 8px;font-size:10px" onclick="openM('cldM')">Supabase Sync</button>
-    <button class="btn btn-g" style="padding:2px 8px;font-size:10px" onclick="installPWA()">Install PWA</button>
-  </div>
-</div>
-
-<div class="cats">
-  <div class="pill on" onclick="setC('all',this)">YouTube & Netflix</div>
-  <div class="pill" onclick="setC('swipe',this)">TikTok Swipe</div>
-  <div class="pill" onclick="setC('store',this)">Marketplace (60/40)</div>
-  <div class="pill" onclick="setC('news',this)">Global News</div>
-  <div class="pill" onclick="setC('music',this)">Music</div>
-</div>
-
-<div class="hero" id="heroBanner">
-  <div>
-    <b style="font-size:13px">Large Video Marketplace: Set Your Price ($1+) • 60% Creator / 40% AI</b>
-    <p style="font-size:11px;margin-top:3px">Binance: habinezasamuel936@gmail.com | Airtel/MoMo: +250739454799</p>
-  </div>
-  <button class="btn btn-a" onclick="openM('upM')">+ Sell / Upload</button>
-</div>
-
-<div class="grid" id="grid"></div>
-<div class="swipe-feed" id="swFeed"></div>
-
-<div style="text-align:center;font-size:11px;color:var(--m);padding:16px;border-top:1px solid #1e293b">
-  <b>Ocea App Global</b> • Founded by Habineza Samuel • Support: +250739454799
-</div>
-
-<nav>
-  <span onclick="setC('all')">🏠<br>Home</span>
-  <span onclick="setC('swipe')">🔥<br>TikTok Swipe</span>
-  <span onclick="openM('upM')">➕<br>Upload</span>
-  <span onclick="openM('cldM')">☁️<br>Cloud Sync</span>
-  <span onclick="openM('authM')">👤<br>Profile</span>
-</nav>
-
-<div class="mod" id="upM" onclick="if(event.target===this)closeM('upM')">
-  <div class="mb">
-    <h3 style="margin-bottom:10px">Upload Video / Movie (Cloudinary & Supabase)</h3>
-    <div class="fg"><label>Title</label><input id="vTitle" placeholder="Movie, Song, or Short Video title"></div>
-    <div class="fg"><label>Category</label>
-      <select id="vCat">
-        <option value="all">YouTube & Netflix</option>
-        <option value="swipe">TikTok Swipe</option>
-        <option value="store">Marketplace (Paid)</option>
-        <option value="news">Global News</option>
-        <option value="music">Music</option>
-      </select>
+  <div class="bar">
+    <span>🤖 Neural AI 4K & Auto-Dub: <b id="geo" style="color:#38bdf8">Active</b></span>
+    <span style="color:var(--g);font-weight:bold" id="cTxt">🪙 50 Ocea Coins</span>
+    <div style="display:flex;gap:5px">
+      <button class="btn btn-pur" style="padding:2px 8px;font-size:10px" onclick="openM('cldM')">☁️ Global Cloud Sync</button>
+      <button class="btn btn-g" style="padding:2px 8px;font-size:10px" onclick="installPWA()">📲 Install App</button>
     </div>
-    <div class="fg"><label>Price in USD ($0 = Free, $1+ = Paid)</label><input id="vPrice" type="number" value="0"></div>
-    <div class="fg"><label>Choose Video File (MP4) OR Paste Video Link</label><input id="vFile" type="file" accept="video/*"></div>
-    <div class="fg"><label>Direct Video URL (Optional if file chosen)</label><input id="vUrl" placeholder="https://...mp4"></div>
-    <button class="btn btn-a" style="width:100%;padding:10px" id="pubBtn" onclick="publishVideo()">Publish to Global Feed</button>
   </div>
-</div>
 
-<div class="mod" id="cldM" onclick="if(event.target===this)closeM('cldM')">
-  <div class="mb">
-    <h3 style="margin-bottom:10px">Connect Supabase & Cloudinary</h3>
-    <div class="fg"><label>Supabase Project URL</label><input id="sbUrl" placeholder="https://supabase.co"></div>
-    <div class="fg"><label>Supabase Publishable / Anon Key</label><input id="sbKey" placeholder="sb_publishable_..."></div>
-    <div class="fg"><label>Cloudinary Cloud Name</label><input id="clName" placeholder="your_cloud_name"></div>
-    <div class="fg"><label>Cloudinary Unsigned Upload Preset</label><input id="clPreset" placeholder="your_preset"></div>
-    <button class="btn" style="width:100%;padding:10px" onclick="saveKeys()">Save & Sync Global Videos</button>
-  </div>
-</div>
+  <div class="layout">
+    <aside>
+      <div class="slink on" onclick="setC('all',this)">🏠 Global Home Feed</div>
+      <div class="slink" onclick="setC('swipe',this)">📱 Vertical Short-Form Swipe</div>
+      <div class="slink" onclick="setC('long',this)">🎬 Long-Form 2h+ Cinema</div>
+      <div class="slink" onclick="setC('store',this)">💵 Marketplace (60/40 Split)</div>
+      <div class="slink" onclick="setC('music',this)">🎵 Music & AI Studio Mod</div>
+      <div class="slink" onclick="setC('news',this)">📰 Global News Channels</div>
+      <div class="slink" onclick="setC('live',this)">🔴 Live Broadcasts</div>
+      <div class="slink" onclick="setC('subs',this)">🔔 My Subscriptions</div>
+      <hr style="border-color:#1e293b;margin:10px 0">
+      <div class="slink" onclick="openM('upM')">➕ Upload / Sell (60%)</div>
+      <div class="slink" onclick="openM('bizM')">📢 Paid Bottom Ads</div>
+    </aside>
 
-<div class="mod" id="authM" onclick="if(event.target===this)closeM('authM')">
-  <div class="mb">
-    <h3>Ocea Creator Account</h3>
-    <p style="font-size:12px;color:var(--m);margin:8px 0">Creator: Habineza Samuel • habinezasamuel936@gmail.com</p>
-    <p style="font-size:12px;color:var(--a)">Payment Numbers: +250739454799 (Airtel/MoMo)</p>
+    <main>
+      <div class="cats">
+        <div class="pill on" onclick="setC('all',this)">🏠 Home</div>
+        <div class="pill" onclick="setC('swipe',this)">📱 Short-Form Swipe</div>
+        <div class="pill" onclick="setC('long',this)">🎬 2h+ Long Cinema</div>
+        <div class="pill" onclick="setC('store',this)">💵 Marketplace (60/40)</div>
+        <div class="pill" onclick="setC('music',this)">🎵 Music Modifier</div>
