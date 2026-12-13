@@ -1,0 +1,7 @@
+# Ocea App - Global Configuration
+NEXT_PUBLIC_SUPABASE_URL=https://supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-publishable-key
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your-cloudinary-cloud-name
+NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET=your-unsigned-upload-preset
+NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-0000000000000000
+NEXT_PUBLIC_ADSENSE_SLOT_ID=0000000000
