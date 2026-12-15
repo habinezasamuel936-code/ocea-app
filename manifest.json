@@ -1,0 +1,18 @@
+{
+  "name": "Ocea App",
+  "short_name": "Ocea",
+  "description": "Ocea Global Video Streaming, Cinema, Music, Vertical Shorts & USD Creator Marketplace",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#04060d",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230b1020' stroke='%2338bdf8' stroke-width='4'/><path d='M55 20 A28 28 0 1 0 78 68 A22 22 0 1 1 55 20 Z' fill='%23fbbf24'/><polygon points='70,22 72,28 78,28 73,32 75,38 70,34 65,38 67,32 62,28 68,28' fill='%2338bdf8'/><circle cx='35' cy='32' r='2.5' fill='%2338bdf8'/><circle cx='78' cy='48' r='2' fill='%23fbbf24'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
